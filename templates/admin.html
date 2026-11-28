@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4">
+    <h3 class="fw-bold mb-0"><i class="bi bi-shield-check text-success me-2"></i>System Administration</h3>
+    <p class="text-muted small">Manage medical expense categories and monitor registered users</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card card-modern p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-tags-fill text-primary me-2"></i>Expense Categories</h5>
+            <form method="POST" class="d-flex gap-2 mb-3">
+                <input type="text" name="category_name" placeholder="e.g., Dental Care, Physiotherapy" class="form-control" required>
+                <button class="btn btn-teal px-3"><i class="bi bi-plus-lg"></i></button>
+            </form>
+            <ul class="list-group list-group-flush">
+                {% for c in categories %}
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <span><i class="bi bi-check2-circle text-success me-2"></i>{{ c.category_name }}</span>
+                    <span class="badge bg-light text-secondary border">ID #{{ c.category_id }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card card-modern p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-people-fill text-success me-2"></i>Registered Users ({{ users|length }})</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td class="text-muted">#{{ u.user_id }}</td>
+                            <td class="fw-medium">{{ u.name }}</td>
+                            <td class="text-muted small">{{ u.email }}</td>
+                            <td>
+                                <span class="badge rounded-pill {{ 'bg-danger' if u.role == 'admin' else 'bg-secondary' }}">
+                                    {{ u.role|upper }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

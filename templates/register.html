@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 72vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card card-modern p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.8rem;">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Create Account</h4>
+                <p class="text-muted small">Start tracking and organizing medical bills</p>
+            </div>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-secondary">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                        <input type="text" name="name" class="form-control border-start-0" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-secondary">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                        <input type="email" name="email" class="form-control border-start-0" placeholder="name@example.com" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-secondary">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                        <input type="password" name="password" class="form-control border-start-0" placeholder="Create a password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-teal w-100 py-2 rounded-3">
+                    Register Account <i class="bi bi-check2-circle ms-1"></i>
+                </button>
+            </form>
+            <p class="mt-4 mb-0 text-center small text-muted">
+                Already registered? <a href="/login" class="text-decoration-none fw-semibold" style="color: #0d9488;">Sign In</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

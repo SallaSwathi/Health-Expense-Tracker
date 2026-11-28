@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card card-modern p-4 p-md-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+        <div>
+            <h4 class="fw-bold mb-1" style="color: #0f766e;"><i class="bi bi-file-medical me-2"></i>Health Expense Statement</h4>
+            <p class="text-muted small mb-0">Official summary report for personal records and reimbursement</p>
+        </div>
+        <div class="no-print d-flex gap-2">
+            <a href="/report?start_date={{ start_date }}&end_date={{ end_date }}&download=csv" class="btn btn-success btn-sm px-3">
+                <i class="bi bi-filetype-csv me-1"></i> Download CSV
+            </a>
+            <button onclick="window.print()" class="btn btn-teal btn-sm px-3">
+                <i class="bi bi-printer me-1"></i> Print / Save PDF
+            </button>
+        </div>
+    </div>
+
+    <form method="GET" class="row g-2 bg-light p-3 rounded-3 mb-4 no-print align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold text-secondary mb-1">Start Date</label>
+            <input type="date" name="start_date" value="{{ start_date }}" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold text-secondary mb-1">End Date</label>
+            <input type="date" name="end_date" value="{{ end_date }}" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-teal btn-sm w-100"><i class="bi bi-arrow-repeat me-1"></i> Update Statement</button>
+        </div>
+    </form>
+
+    <div class="row bg-light rounded-3 p-3 mb-4 mx-0 border">
+        <div class="col-md-4"><span class="text-muted small d-block">Patient / Account Holder</span><strong>{{ session.get('user_name') }}</strong></div>
+        <div class="col-md-4"><span class="text-muted small d-block">Reporting Period</span><strong>{{ start_date }} to {{ end_date }}</strong></div>
+        <div class="col-md-4 text-md-end"><span class="text-muted small d-block">Total Healthcare Spend</span><strong class="fs-5" style="color: #0f766e;">₹{{ "%.2f"|format(total) }}</strong></div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th class="text-end">Amount (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.expense_date }}</td>
+                    <td>{{ r.category_name }}</td>
+                    <td>{{ r.description or '—' }}</td>
+                    <td class="text-end">₹{{ "%.2f"|format(r.amount) }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-light fw-bold">
+                    <td colspan="3" class="text-end">TOTAL HEALTH EXPENSES</td>
+                    <td class="text-end fs-6" style="color: #0f766e;">₹{{ "%.2f"|format(total) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
